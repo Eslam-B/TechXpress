@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="TechXpress.Data/TechXpress.Data.csproj" Id="ae50694a-810d-476a-bfe5-9e4ee0f6251b" />
+  <Project Path="TechXpress.Services/TechXpress.Services.csproj" Id="286f4313-cd35-4e83-91ab-e2d20a11b51e" />
+  <Project Path="TechXpress/TechXpress.csproj" />
+</Solution>
