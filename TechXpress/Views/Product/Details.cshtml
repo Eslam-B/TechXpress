@@ -1,0 +1,46 @@
+﻿@model TechXpress.Data.Entities.Product
+
+@{
+    // تحديد عنوان الصفحة
+    ViewData["Title"] = "Product Details";
+}
+
+<div class="container mt-5">
+    <div class="row">
+
+        <!-- عرض صورة المنتج -->
+        <div class="col-md-5">
+            @if (!string.IsNullOrEmpty(Model.ImageUrl))
+            {
+                <img src="@Model.ImageUrl"
+                     alt="@Model.Name"
+                     class="img-fluid rounded"
+                     style="max-height: 400px; object-fit: contain;" />
+            }
+        </div>
+
+        <!-- عرض معلومات المنتج -->
+        <div class="col-md-7">
+            <h2>@Model.Name</h2>
+
+            <hr />
+
+            <p>@Model.Description</p>
+
+            <!-- عرض السعر -->
+            <h4 class="text-success">
+                Price: @Model.Price.ToString("N2")
+            </h4>
+
+            <!-- عرض الكمية المتاحة -->
+            <p>Available Stock: @Model.StockQuantity</p>
+
+            <!-- العودة إلى قائمة المنتجات -->
+            <a asp-controller="Product"
+               asp-action="Index"
+               class="btn btn-secondary mt-3">
+                Back to Products
+            </a>
+        </div>
+    </div>
+</div>

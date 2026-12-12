@@ -2,6 +2,9 @@
 using Microsoft.EntityFrameworkCore;
 using TechXpress.Data;
 using TechXpress.Data.Repositories;
+using TechXpress.Services.Implementations;
+using TechXpress.Services.Interfaces;
+using TechXpress.Data.Seed;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -16,6 +19,11 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 // Scoped تعني إنشاء نسخة لكل طلب HTTP، مع مشاركة نفس DbContext
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 
+builder.Services.AddScoped<IProductService, ProductService>();
+
+// ربط خدمة التصنيفات بنظام Dependency Injection
+builder.Services.AddScoped<ICategoryService, CategoryService>();
+
 // 2. تفعيل نظام المستخدمين والصلاحيات (Identity)
 builder.Services.AddIdentity<IdentityUser,IdentityRole>(options => options.SignIn.RequireConfirmedAccount = false)
     .AddEntityFrameworkStores<ApplicationDbContext>()
@@ -24,7 +32,19 @@ builder.Services.AddIdentity<IdentityUser,IdentityRole>(options => options.SignI
 
 builder.Services.AddControllersWithViews();
 
+// تفعيل صفحات Razor Pages الخاصة بتسجيل الدخول والتسجيل
+builder.Services.AddRazorPages();
+
 var app = builder.Build();
+
+// إضافة التصنيفات والمنتجات التجريبية إلى قاعدة البيانات
+using (var scope = app.Services.CreateScope())
+{
+    var context = scope.ServiceProvider
+        .GetRequiredService<ApplicationDbContext>();
+
+    await DataSeeder.SeedAsync(context);
+}
 
 if (!app.Environment.IsDevelopment())
 {
@@ -45,5 +65,5 @@ app.MapControllerRoute(
     pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
 
-
+app.MapRazorPages();
 app.Run();

@@ -1,0 +1,50 @@
+﻿@model TechXpress.Data.Entities.Category
+
+@{
+    // عنوان صفحة إضافة تصنيف جديد
+    ViewData["Title"] = "Add Category";
+}
+
+<div class="container mt-4">
+
+    <h2>Add New Category</h2>
+
+    <form asp-controller="Category"
+          asp-action="Create"
+          method="post">
+
+        <!-- حقل اسم التصنيف -->
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label">
+                Category Name
+            </label>
+            <input asp-for="Name" class="form-control" />
+            <span asp-validation-for="Name"
+                  class="text-danger"></span>
+        </div>
+
+        <!-- حقل وصف التصنيف -->
+        <div class="mb-3">
+            <label asp-for="Description" class="form-label">
+                Description
+            </label>
+            <textarea asp-for="Description"
+                      class="form-control"
+                      rows="4"></textarea>
+            <span asp-validation-for="Description"
+                  class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Save Category
+        </button>
+
+        <a asp-controller="Category"
+           asp-action="Index"
+           class="btn btn-secondary">
+            Cancel
+        </a>
+
+    </form>
+
+</div>

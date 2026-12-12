@@ -1,0 +1,114 @@
+﻿@model IEnumerable<TechXpress.Data.Entities.Product>
+
+@{
+    ViewData["Title"] = "Products";
+}
+
+<div class="container product-page">
+
+    <div class="products-header">
+        <div>
+            <span class="section-label">TECHXPRESS COLLECTION</span>
+            <h1>Our Products</h1>
+            <p>Discover technology that makes a difference.</p>
+        </div>
+
+        <a asp-controller="Product"
+           asp-action="Create"
+           class="btn btn-gold">
+            + Add New Product
+        </a>
+    </div>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="row g-4">
+
+            @foreach (var product in Model)
+            {
+                <div class="col-sm-6 col-lg-4">
+
+                    <div class="product-card h-100">
+
+                        <div class="product-image">
+
+                            @if (!string.IsNullOrEmpty(product.ImageUrl))
+                            {
+                                <img src="@product.ImageUrl"
+                                     alt="@product.Name" />
+                            }
+                            else
+                            {
+                                <div class="product-no-image">
+                                    <span>TECH</span>
+                                    <small>PRODUCT IMAGE</small>
+                                </div>
+                            }
+
+                        </div>
+
+                        <div class="product-card-body">
+
+                            <h5>@product.Name</h5>
+
+                            <p class="product-description">
+                                @product.Description
+                            </p>
+
+                            <div class="product-price">
+                                @product.Price.ToString("N2")
+                            </div>
+
+                            <div class="product-stock">
+                                <span>Available Stock</span>
+                                <strong>@product.StockQuantity</strong>
+                            </div>
+
+                            <div class="product-actions">
+
+                                <a asp-controller="Product"
+                                   asp-action="Details"
+                                   asp-route-id="@product.Id"
+                                   class="btn btn-product-details">
+                                    Details
+                                </a>
+
+                                <a asp-controller="Product"
+                                   asp-action="Edit"
+                                   asp-route-id="@product.Id"
+                                   class="btn btn-product-edit">
+                                    Edit
+                                </a>
+
+                                <a asp-controller="Product"
+                                   asp-action="Delete"
+                                   asp-route-id="@product.Id"
+                                   class="btn btn-product-delete">
+                                    Delete
+                                </a>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            }
+
+        </div>
+    }
+    else
+    {
+        <div class="empty-products">
+            <h4>No Products Available</h4>
+            <p>Start adding products to your TechXpress store.</p>
+
+            <a asp-controller="Product"
+               asp-action="Create"
+               class="btn btn-gold">
+                Add Your First Product
+            </a>
+        </div>
+    }
+
+</div>

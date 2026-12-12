@@ -1,8 +1,187 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Home";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<!-- Main Hero -->
+<section class="store-hero">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <span class="store-eyebrow">WELCOME TO TECHXPRESS</span>
+
+                <h1>
+                    Technology<br />
+                    That Moves <span>You Forward.</span>
+                </h1>
+
+                <p>
+                    Discover modern electronics, powerful devices,
+                    and smart technology designed for your everyday life.
+                </p>
+
+                <div class="hero-actions">
+                    <a asp-controller="Product"
+                       asp-action="Index"
+                       class="btn btn-gold">
+                        Shop Now
+                    </a>
+
+                    <a asp-controller="Category"
+                       asp-action="Index"
+                       class="btn btn-outline-light">
+                        Explore Categories
+                    </a>
+                </div>
+
+                <div class="hero-trust">
+                    <span>✦ Modern Technology</span>
+                    <span>✓ Quality Products</span>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="hero-product-scene">
+                    <div class="scene-glow"></div>
+                    <div class="scene-circle"></div>
+
+                    <div class="device-laptop">
+                        <div class="laptop-screen">
+                            <span>TECH</span>
+                            <small>XPRESS</small>
+                        </div>
+                        <div class="laptop-base"></div>
+                    </div>
+
+                    <div class="device-phone">
+                        <div class="phone-screen">
+                            <span>01</span>
+                            <small>INNOVATION</small>
+                        </div>
+                    </div>
+
+                    <div class="floating-tag">
+                        <span>NEW</span>
+                        <strong>Discover More</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Categories -->
+<section class="store-section">
+    <div class="container">
+        <div class="store-section-heading">
+            <div>
+                <span class="store-eyebrow">EXPLORE OUR STORE</span>
+                <h2>Shop by Category</h2>
+                <p>Find the technology that fits your lifestyle.</p>
+            </div>
+
+            <a asp-controller="Category"
+               asp-action="Index"
+               class="store-text-link">
+                View All Categories →
+            </a>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <a asp-controller="Category"
+                   asp-action="Index"
+                   class="category-card category-one">
+                    <span class="category-symbol">▱</span>
+                    <div>
+                        <h3>Laptops</h3>
+                        <p>Performance meets productivity</p>
+                    </div>
+                    <span class="category-arrow">↗</span>
+                </a>
+            </div>
+
+            <div class="col-md-4">
+                <a asp-controller="Product"
+                   asp-action="Index"
+                   class="category-card category-two">
+                    <span class="category-symbol">▯</span>
+                    <div>
+                        <h3>Electronics</h3>
+                        <p>Explore modern technology</p>
+                    </div>
+                    <span class="category-arrow">↗</span>
+                </a>
+            </div>
+
+            <div class="col-md-4">
+                <a asp-controller="Product"
+                   asp-action="Index"
+                   class="category-card category-three">
+                    <span class="category-symbol">◈</span>
+                    <div>
+                        <h3>Accessories</h3>
+                        <p>Complete your setup</p>
+                    </div>
+                    <span class="category-arrow">↗</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Store Benefits -->
+<section class="benefits-section">
+    <div class="container">
+        <div class="store-section-heading">
+            <div>
+                <span class="store-eyebrow">THE TECHXPRESS EXPERIENCE</span>
+                <h2>Why Choose Us?</h2>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="benefit-card">
+                    <span>✦</span>
+                    <h4>Modern Technology</h4>
+                    <p>Explore a collection of modern electronic products.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="benefit-card">
+                    <span>✓</span>
+                    <h4>Quality Selection</h4>
+                    <p>Discover products selected to meet your needs.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="benefit-card">
+                    <span>⌕</span>
+                    <h4>Easy Browsing</h4>
+                    <p>Find products and categories through a simple interface.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Explore Products -->
+<section class="store-cta-section">
+    <div class="container">
+        <div class="store-cta">
+            <div>
+                <span class="store-eyebrow">YOUR NEXT DEVICE IS HERE</span>
+                <h2>Ready to Explore What's Next?</h2>
+                <p>Browse the TechXpress product collection.</p>
+            </div>
+
+            <a asp-controller="Product"
+               asp-action="Index"
+               class="btn btn-gold">
+                Explore Products →
+            </a>
+        </div>
+    </div>
+</section>
